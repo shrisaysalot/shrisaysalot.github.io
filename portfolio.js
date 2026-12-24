@@ -356,7 +356,7 @@ const viewport=document.querySelector('#viewport')
 const scene=document.querySelector('#scene')
 let drag
 viewport.addEventListener('pointerdown',e=>{
- if(e.pointerType==='mouse'&&e.button===0)drag={x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop}
+ if(viewport.classList.contains('pan')&&e.pointerType==='mouse'&&e.button===0)drag={x:e.clientX,y:e.clientY,left:viewport.scrollLeft}
 })
 viewport.addEventListener('pointermove',e=>{
  if(!drag||!e.buttons)return
@@ -365,18 +365,19 @@ viewport.addEventListener('pointermove',e=>{
  drag.moved=true
  viewport.setPointerCapture(e.pointerId)
  viewport.scrollLeft=drag.left-dx
- viewport.scrollTop=drag.top-dy
 })
 viewport.addEventListener('pointerup',()=>drag=null)
 viewport.addEventListener('pointercancel',()=>drag=null)
 
 function fitVillage(){
  const width=viewport.clientWidth,height=viewport.clientHeight
- const scale=Math.max(width/sceneWidth,height/sceneHeight)
- scene.style.width=sceneWidth*scale+'px'
- scene.style.height=sceneHeight*scale+'px'
+ const narrow=width<height*1.15
+ const scale=narrow?height/sceneHeight:Math.min(width/sceneWidth,height/sceneHeight)
+ viewport.classList.toggle('pan',narrow)
+ scene.style.width=Math.floor(sceneWidth*scale)+'px'
+ scene.style.height=Math.floor(sceneHeight*scale)+'px'
  viewport.scrollLeft=(scene.clientWidth-width)/2
- viewport.scrollTop=(scene.clientHeight-height)/2
+ viewport.scrollTop=0
 }
 new ResizeObserver(fitVillage).observe(viewport)
 let currentRoom=-1
@@ -390,6 +391,7 @@ function enterRoom(index){
  objects.replaceChildren()
  land.src=room?'room'+index+'.png':'village.png'
  lightScene(index,land.src)
+ viewport.style.setProperty('--backdrop','url("'+land.src+'")')
  land.alt=room?room.name:'Village road viewed from the watchtower'
  document.querySelector('#exit').textContent=room?(returnToWalk?'← Street · ':'← Watchtower · ')+room.name:''
  if(room){
@@ -407,6 +409,7 @@ function enterRoom(index){
  fitVillage()
 }
 lightScene(-1,land.src)
+viewport.style.setProperty('--backdrop','url("'+land.src+'")')
 const fire=document.querySelector('#fire')
 groundLetters(fire)
 fire.onclick=()=>location.hash='campfire'

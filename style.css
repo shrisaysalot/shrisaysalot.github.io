@@ -32,7 +32,10 @@ header #home{font:bold clamp(17px,1.7vw,27px) monospace}
 nav{font:600 15px Arial,sans-serif}
 nav .gold{text-shadow:none;border-radius:0;border:2px solid #171e29;box-shadow:inset 0 -3px #b38342;background:#ffe2a2}
 main,#viewport{position:fixed;inset:0}
-#viewport{overflow:auto;scrollbar-width:none;overscroll-behavior:none}
+#viewport{overflow:hidden;scrollbar-width:none;overscroll-behavior:none;display:flex;align-items:center;isolation:isolate}
+#viewport.pan{overflow-x:auto;touch-action:pan-x}
+#viewport::before{content:'';position:fixed;inset:-32px;background:var(--backdrop) center/cover;filter:blur(26px) brightness(.58);z-index:-1;pointer-events:none}
+#scene{flex:none;margin:auto}
 #scene{position:relative;isolation:isolate}
 #land{width:100%;height:100%;display:block;image-rendering:pixelated;transition:filter .7s}
 .dark #land{filter:brightness(.53) saturate(.91) hue-rotate(14deg)}
@@ -69,11 +72,11 @@ footer button{pointer-events:auto}
 #fire i{bottom:50%;pointer-events:none}
 .house span{top:25%}
 .intro{background:#101d2cbd;padding:9px 12px;border-radius:0}
-@media(max-width:700px){.intro{padding:6px 8px}#viewport{touch-action:pan-x pan-y}}
+@media(max-width:700px){.intro{padding:6px 8px}}
 
 @media(max-aspect-ratio:1/1){
- #viewport{cursor:grab}
- footer::before{content:'Swipe to explore';color:white;font:bold 12px monospace;position:absolute;bottom:68px;left:12px;text-shadow:0 1px 3px #152233}
+ #viewport.pan{cursor:grab}
+ body:not(.walking):not(.inside):has(#viewport.pan) footer::before{content:'Swipe to explore';color:white;font:bold 12px monospace;position:absolute;bottom:68px;left:12px;text-shadow:0 1px 3px #152233}
 }
 #fire{left:58.7%;top:46.5%;width:6%;height:9%}
 #exit,.inside #town,.inside #fire,.inside .intro{display:none}
@@ -143,7 +146,7 @@ footer #home{position:absolute;left:50%;transform:translateX(-50%);bottom:24px;w
 .inside .object span{max-width:160px;text-align:center;white-space:normal;padding:6px 8px}
 .inside #viewport{bottom:78px;top:56px}
 .inside footer{background:#182333;padding:16px 3%}
-.inside #scene{overflow:visible}
+.inside #scene{overflow:hidden}
 #fire{mix-blend-mode:normal}
 #fire span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#39291f;color:#fff3ca;padding:6px 10px;border:2px solid #ebb76e;white-space:nowrap;font:bold 14px monospace}
 #fire:hover span{background:#ffdc87;color:#222}
