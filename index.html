@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shrisay Shandilya | shrisaysalot</title>
+<meta name="description" content="Explore Shrisay Shandilya’s projects, research and coursework in an interactive village.">
+<link rel="canonical" href="https://shrisaysalot.github.io/">
+<link rel="stylesheet" href="style.css">
+<header><nav><a href="https://github.com/shrisaysalot">GitHub ↗</a><a href="https://www.linkedin.com/in/s-shandilya/">LinkedIn ↗</a><a class="gold" href="resume.pdf" target="_blank">Résumé ↗</a></nav></header>
+<main>
+<canvas id="walk" aria-label="First-person village"></canvas><div id="hint"></div><div id="crosshair" aria-hidden="true">+</div>
+<div id="viewport"><div id="scene"><img id="land" src="village.png" alt="Village road viewed from the watchtower"><button id="fire" aria-label="Meet Shrisay at the campfire"></button><section id="town" aria-label="Explore my portfolio"></section><section id="objects"></section></div></div>
+
+<div id="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button><button data-key="e">Enter</button></div>
+<footer><button id="home">Shrisay Shandilya</button><button id="mode">Walk village</button><button id="exit">← Village</button><button id="map">☰ Village map</button><button id="night">☾ Night mode</button></footer>
+</main>
+<dialog><div class="bar"><button id="back">← Back</button><button id="close" aria-label="Close">×</button></div><article></article></dialog>
+
+<script src="rooms.js"></script>
+<script src="extras.js"></script>
+<script src="portfolio.js"></script>
+<script src="walk.bundle.js"></script>
+</html>
