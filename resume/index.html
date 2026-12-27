@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shrisay Shandilya — Machine learning engineering résumé</title>
+<meta name="description" content="I build machine learning applications and study how language models respond across languages.">
+<link rel="canonical" href="https://shrisaysalot.github.io/resume/">
+<link rel="icon" href="./bits.jpg">
+<link rel="stylesheet" href="./resume.css">
+</head>
+<body>
+<main>
+<header>
+<div class="bar"><div class="label">Machine learning engineering</div><a class="download" download="Shrisay_Shandilya_Resume.pdf" href="../resume.pdf">Download PDF</a></div>
+<div class="identity"><h1>Shrisay Shandilya</h1><img width="106" height="88" src="./bits.jpg" alt="BITS Pilani"></div>
+<p class="intro">I build machine learning applications and study how language models respond across languages.</p>
+<nav aria-label="Contact and profiles"><a href="mailto:f20240642@pilani.bits-pilani.ac.in">f20240642@pilani.bits-pilani.ac.in</a>
+<a href="https://github.com/shrisaysalot">GitHub</a>
+<a href="https://www.linkedin.com/in/s-shandilya/">LinkedIn</a>
+<a href="https://shrisaysalot.github.io/">Portfolio</a></nav>
+</header>
+<section><h2>Education</h2>
+<div class="entry"><h3>Birla Institute of Technology and Science, Pilani</h3><small>Expected 2028</small></div>
+<div class="row"><span>B.E. in Electronics and Instrumentation Engineering</span><span><strong>CGPA 8.69/10</strong></span></div>
+<p><strong>Coursework</strong>&ensp;Machine Learning, Information Retrieval, Large Language Models, Applied Statistical Methods</p>
+</section>
+<section><h2>Research and publication</h2>
+<div class="entry"><h3>Romanized Hindi Reveals a Model-Dependent Safety Asymmetry in Open-Weight Language Models</h3></div>
+<div class="row"><span><strong>Co-author, GlobalSouthAI Workshop at NeurIPS 2026</strong></span><span><a href="https://arxiv.org/abs/2612.05046">Paper</a>     <a href="https://github.com/shrisaysalot/IndicAlign">Code</a></span></div>
+<ul>
+<li>Co-designed 504 matched English and Romanized Hindi prompt pairs for three open-weight LLMs. Evaluated <strong>3,024 responses</strong> and checked model rankings with a second judge and a blinded audit of 354 items.</li>
+<li>Found that Qwen3-30B-A3B withheld assistance on 65.9% of harmful requests in English and 22.8% in Romanized Hindi, a gap of <strong>43.1 percentage points</strong>.</li>
+</ul>
+<div class="entry"><h3>CircuitEvolve</h3><span>Analog circuit research project, BITS Pilani</span><small>Sep 2026 - Dec 2026</small></div>
+<ul>
+<li>Built a Python pipeline to load <strong>3,350 circuit netlists</strong> into Neo4j. Used PyMuPDF and a vision transformer to extract <strong>4,000+ schematics</strong> from 150 research papers.</li>
+</ul>
+</section>
+<section><h2>Experience</h2>
+<div class="entry"><h3>Siemens PLM</h3><span>Incoming Intern</span><small>Summer 2027</small></div>
+<div class="entry"><h3>BidAlert</h3><span>AI and Full-Stack Intern</span><small>May 2026 - Jul 2026</small></div>
+<ul>
+<li>Built a prototype GIS dashboard to forecast water demand and sewage generation across <strong>all 77 wards of Vijayawada</strong>. Fit Prophet models to simulated ward data calibrated to city statistics.</li>
+<li>Mapped projected demand against utility capacity at 1, 5 and 10 years using React, Leaflet and Django REST.</li>
+</ul>
+<div class="entry"><h3>BITS Pilani x Postman Innovation Lab</h3><span>AI/ML Developer</span><small>Oct 2025 - Present</small></div>
+</section>
+<section><h2>Selected projects</h2>
+<div class="entry"><h3><a href="https://github.com/shrisaysalot/kangal">Kangal</a></h3><span>On-device Android expense tracker</span></div>
+<ul>
+<li>Matched bank SMS alerts to receipts from the Gmail API using hashed payment references. Used atomic SQLite writes to prevent double counting when both sources reported the same UPI payment.</li>
+<li>Integrated Qwen2.5-0.5B via JNI and llama.cpp for offline budgeting advice, reaching <strong>30.6 tokens/s</strong> on Android.</li>
+</ul>
+<div class="entry"><h3><a href="https://github.com/shrisaysalot/LinkRank_Under_Attack">LinkRank Under Attack</a></h3><span>Graph ranking robustness</span></div>
+<ul>
+<li>Compared HITS, PageRank, SALSA and in-degree across <strong>33,600 trials</strong>. Implemented eight attacks and ten defenses, then tested ranking robustness on a web graph with 730,774 edges.</li>
+</ul>
+<div class="entry"><h3><a href="https://github.com/shrisaysalot/indic-memory-bench">IndicMemoryBench</a></h3><span>Multilingual retrieval evaluation</span></div>
+<ul>
+<li>Tested Mem0 on <strong>540 synthetic queries</strong> across English, Hindi and Romanized Hindi. Preserving Devanagari words during preprocessing raised Hindi top-1 retrieval from <strong>55/60 to 59/60</strong>. <a href="https://github.com/mem0ai/mem0/issues/4884#issuecomment-7991293433">Reported the four cases</a>, all from one query template, to Mem0 maintainers.</li>
+</ul>
+</section>
+<section><h2>Open source and leadership</h2>
+<p><a href="https://github.com/Priyanshu-byte-coder/devtrack/pull/5141">DevTrack (merged PR)</a>&ensp;Fixed unhandled promise rejections in a TypeScript API. All 58 targeted tests passed.</p>
+<p><strong>Peerformance</strong>&ensp;Co-developed a peer feedback proposal that earned the team a ₹50,000 grant from PIEDS.</p>
+<p><strong>Nirmaan</strong>&ensp;Manage school infrastructure budgets as Project Finance Lead for the School Adoption Program.</p>
+</section>
+<section><h2>Technical skills</h2>
+<p><strong>Languages and frameworks</strong>&ensp;Python, C++, Java, TypeScript, SQL, Django REST Framework, React</p>
+<p><strong>ML and data</strong>&ensp;PyTorch, TensorFlow, SciPy, FAISS, RAG, LLM evaluation, Neo4j, PostgreSQL, PostGIS, SQLite</p></section>
+<footer><a href="../resume.pdf">View one-page PDF</a><a href="mailto:f20240642@pilani.bits-pilani.ac.in">Email Shrisay</a></footer>
+</main>
+</body>
+</html>
