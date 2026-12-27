@@ -231,3 +231,12 @@ body:not(.dark) #patrol{pointer-events:none}
 #fire:hover canvas{filter:brightness(1.2)}
 #walk{touch-action:none;cursor:grab}
 #walk:active{cursor:grabbing}
+
+.scene-loading :is(#land,#illumination,#nightSky,#town,#objects,#fire),
+.scene-error :is(#land,#illumination,#nightSky){visibility:hidden}
+#scene-status:not(:empty){
+ position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:1;
+ width:max-content;max-width:90vw;margin:0;padding:8px 12px;text-align:center;
+ background:#172639;color:#fff8df;border:2px solid #e0b87e;pointer-events:none
+}
+.walking #scene-status{display:none}

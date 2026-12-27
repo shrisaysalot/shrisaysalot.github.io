@@ -383,16 +383,39 @@ new ResizeObserver(fitVillage).observe(viewport)
 let currentRoom=-1
 const objects=document.querySelector('#objects')
 const land=document.querySelector('#land')
+const sceneStatus=document.querySelector('#scene-status')
+let sceneRequest=0
+async function loadScene(index,room){
+ const request=++sceneRequest
+ const name=room?room.name:'Village'
+ scene.classList.remove('scene-error')
+ scene.classList.add('scene-loading')
+ viewport.style.removeProperty('--backdrop')
+ sceneStatus.textContent='Loading '+name+'…'
+ land.alt=room?room.name:'Village road viewed from the watchtower'
+ land.src=room?'room'+index+'.png':'village.png'
+
+ try{
+  await land.decode()
+ }catch{
+  if(request!==sceneRequest)return
+  scene.classList.replace('scene-loading','scene-error')
+  sceneStatus.textContent=name+' artwork couldn’t load.'
+  return
+ }
+ if(request!==sceneRequest)return
+ lightScene(index,land.src)
+ viewport.style.setProperty('--backdrop','url("'+land.src+'")')
+ scene.classList.remove('scene-loading')
+ sceneStatus.textContent=''
+}
 function enterRoom(index){
  if(index===currentRoom)return
  currentRoom=index
  const room=rooms[index]
  document.body.classList.toggle('inside',!!room)
  objects.replaceChildren()
- land.src=room?'room'+index+'.png':'village.png'
- lightScene(index,land.src)
- viewport.style.setProperty('--backdrop','url("'+land.src+'")')
- land.alt=room?room.name:'Village road viewed from the watchtower'
+ loadScene(index,room)
  document.querySelector('#exit').textContent=room?(returnToWalk?'← Street · ':'← Watchtower · ')+room.name:''
  if(room){
   const [section,items]=places[index]
