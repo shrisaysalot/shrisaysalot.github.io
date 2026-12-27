@@ -396,13 +396,20 @@ viewport.addEventListener('pointercancel',()=>drag=null)
 
 function fitVillage(){
  const width=viewport.clientWidth,height=viewport.clientHeight
- const narrow=width<height*1.15
- const scale=narrow?height/sceneHeight:Math.min(width/sceneWidth,height/sceneHeight)
- viewport.classList.toggle('pan',narrow)
- scene.style.width=Math.floor(sceneWidth*scale)+'px'
- scene.style.height=Math.floor(sceneHeight*scale)+'px'
- viewport.scrollLeft=(scene.clientWidth-width)/2
- viewport.scrollTop=0
+ if(!width||!height)return
+ // Scale the whole scene so the artwork and its buttons share one coordinate system.
+ const ratio=sceneWidth/sceneHeight
+ const w=Math.max(width,Math.ceil(height*ratio))
+ const h=Math.max(height,Math.ceil(width/ratio))
+ const inside=document.body.classList.contains('inside')
+ // Buildings sit higher in the village than the exhibits in the rooms.
+ const focus=inside ? 0.60 : 0.42
+ const crop=Math.min(h-height,Math.max(0,Math.round(h*focus-height/2)))
+ viewport.classList.toggle('pan',w>width)
+ scene.style.width=w+'px'
+ scene.style.height=h+'px'
+ viewport.scrollLeft=Math.round((w-width)/2)
+ viewport.scrollTop=crop
 }
 new ResizeObserver(fitVillage).observe(viewport)
 let currentRoom
@@ -415,7 +422,6 @@ async function loadScene(index,room){
  const name=room?room.name:'Village'
  scene.classList.remove('scene-error')
  scene.classList.add('scene-loading')
- viewport.style.removeProperty('--backdrop')
  sceneStatus.textContent='Loading '+name+'…'
  land.alt=room?room.name:'Village road viewed from the watchtower'
  const file=room?'room'+index:'village'
@@ -436,7 +442,6 @@ async function loadScene(index,room){
  }
  if(request!==sceneRequest)return
  lightScene(index,land.src)
- viewport.style.setProperty('--backdrop','url("'+land.src+'")')
  viewport.classList.remove('preview')
  scene.classList.remove('scene-loading')
  sceneStatus.textContent=''
