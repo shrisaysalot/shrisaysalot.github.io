@@ -177,16 +177,41 @@ function row(item,path){
  b.onclick=()=>location.hash=path
  article.append(b)
 }
+let walkScript
+function setWalking(active){
+ document.body.classList.toggle('walking',active)
+ if(window.walkMode){
+  window.walkMode(active)
+  return
+ }
+ if(!active || walkScript)return
+ const hint=document.querySelector('#hint')
+ hint.textContent='Loading walk mode…'
+ walkScript=document.createElement('script')
+ walkScript.src='walk.bundle.js'
+ const failed=()=>{
+  walkScript.remove()
+  walkScript=null
+  hint.textContent='Walk unavailable. Return to Watchtower.'
+ }
+ walkScript.onerror=failed
+ // The bundle initializes itself from the current hash, even after a quick exit.
+ walkScript.onload=()=>{if(!window.walkMode)failed()}
+ document.head.append(walkScript)
+}
 function render(){
  article.classList.remove('pitch')
  const [section,detail]=location.hash.slice(1).split('/')
  const place=places.find(([name])=>slug(name)===section)
  const room=places.indexOf(place)
- if(section!=='map')enterRoom(room)
  const walking=section==='walk'
- document.body.classList.toggle('walking',walking)
- window.walkMode?.(walking)
- if(walking){dialog.close();return}
+ setWalking(walking)
+ if(walking){
+  document.body.classList.remove('inside')
+  dialog.close()
+  return
+ }
+ if(section!=='map'||currentRoom===undefined)enterRoom(room)
  if(place&&!detail){dialog.close();return}
  if(section==='campfire'){
   if(!dialog.open)dialog.showModal()
@@ -380,7 +405,7 @@ function fitVillage(){
  viewport.scrollTop=0
 }
 new ResizeObserver(fitVillage).observe(viewport)
-let currentRoom=-1
+let currentRoom
 const objects=document.querySelector('#objects')
 const land=document.querySelector('#land')
 const sceneStatus=document.querySelector('#scene-status')
@@ -393,10 +418,16 @@ async function loadScene(index,room){
  viewport.style.removeProperty('--backdrop')
  sceneStatus.textContent='Loading '+name+'…'
  land.alt=room?room.name:'Village road viewed from the watchtower'
- land.src=room?'room'+index+'.png':'village.png'
-
+ const file=room?'room'+index:'village'
  try{
-  await land.decode()
+  land.src=file+'.webp'
+  try{
+   await land.decode()
+  }catch{
+   if(request!==sceneRequest)return
+   land.src=file+'.png'
+   await land.decode()
+  }
  }catch{
   if(request!==sceneRequest)return
   scene.classList.replace('scene-loading','scene-error')
@@ -406,14 +437,15 @@ async function loadScene(index,room){
  if(request!==sceneRequest)return
  lightScene(index,land.src)
  viewport.style.setProperty('--backdrop','url("'+land.src+'")')
+ viewport.classList.remove('preview')
  scene.classList.remove('scene-loading')
  sceneStatus.textContent=''
 }
 function enterRoom(index){
- if(index===currentRoom)return
- currentRoom=index
  const room=rooms[index]
  document.body.classList.toggle('inside',!!room)
+ if(index===currentRoom&&!scene.classList.contains('scene-error'))return
+ currentRoom=index
  objects.replaceChildren()
  loadScene(index,room)
  document.querySelector('#exit').textContent=room?(returnToWalk?'← Street · ':'← Watchtower · ')+room.name:''
@@ -431,8 +463,6 @@ function enterRoom(index){
  }
  fitVillage()
 }
-lightScene(-1,land.src)
-viewport.style.setProperty('--backdrop','url("'+land.src+'")')
 const fire=document.querySelector('#fire')
 groundLetters(fire)
 fire.onclick=()=>location.hash='campfire'

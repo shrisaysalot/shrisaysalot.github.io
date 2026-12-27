@@ -5,11 +5,26 @@
 <title>Shrisay Shandilya | shrisaysalot</title>
 <meta name="description" content="Explore Shrisay Shandilya’s projects, research and coursework in an interactive village.">
 <link rel="canonical" href="https://shrisaysalot.github.io/">
-<link rel="stylesheet" href="style.css">
+<script>
+// Start the relevant large request while the small UI scripts download.
+if(!location.hash || location.hash==='#campfire' || location.hash==='#map' || location.hash==='#walk'){
+ const walking=location.hash==='#walk'
+ const preload=document.createElement('link')
+ preload.rel='preload'
+ preload.as=walking?'script':'image'
+ preload.href=walking?'walk.bundle.js':'village.webp'
+ preload.fetchPriority='high'
+ document.head.append(preload)
+}
+</script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="rooms.js"></script>
+<script defer src="extras.js"></script>
+<script defer src="portfolio.js?v=2"></script>
 <header><nav><a href="https://github.com/shrisaysalot">GitHub ↗</a><a href="https://www.linkedin.com/in/s-shandilya/">LinkedIn ↗</a><a class="gold" href="resume.pdf" target="_blank">Résumé ↗</a></nav></header>
 <main>
 <canvas id="walk" aria-label="First-person village"></canvas><div id="hint"></div><div id="crosshair" aria-hidden="true">+</div>
-<div id="viewport"><div id="scene"><img id="land" src="village.png" alt="Village road viewed from the watchtower"><button id="fire" aria-label="Meet Shrisay at the campfire"></button><section id="town" aria-label="Explore my portfolio"></section><section id="objects"></section></div></div>
+<div id="viewport" class="preview"><div id="scene" class="scene-loading"><img id="land" width="1672" height="941" fetchpriority="high" decoding="async" alt="Village road viewed from the watchtower"><button id="fire" aria-label="Meet Shrisay at the campfire"></button><section id="town" aria-label="Explore my portfolio"></section><section id="objects"></section></div></div>
 <p id="scene-status" role="status"></p>
 
 <div id="touch"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button><button data-key="e">Enter</button></div>
@@ -17,8 +32,4 @@
 </main>
 <dialog><div class="bar"><button id="back">← Back</button><button id="close" aria-label="Close">×</button></div><article></article></dialog>
 
-<script src="rooms.js"></script>
-<script src="extras.js"></script>
-<script src="portfolio.js"></script>
-<script src="walk.bundle.js"></script>
 </html>
